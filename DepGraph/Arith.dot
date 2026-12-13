@@ -3,12 +3,8 @@ digraph theorem_dep {
     start=3
 
     // Addition
-    Nat [label="Natural Number\n0 : Nat\nsucc (n : Nat) : Nat", comment="Axiom 1,2"]
-
-    Nat_Add [label="Addition\na + 0 = a\na + succ b = succ (a + b)"]
     nat_add_zero[label="n + 0 = n"]
     nat_add_succ[label="a + (succ d) = succ (a + d)"]
-    Nat_Add -> {nat_add_zero; nat_add_succ}
 
     nat_zero_add[label="0 + n = n"]
     nat_succ_add[label="succ a + b = succ (a + b)"]
@@ -39,7 +35,6 @@ digraph theorem_dep {
 
     nat_succ_eq_succ_iff[label="succ a = succ b ↔ a = b"]
     {
-        Nat;
         nat_succ_eq_succ_of_eq;
         nat_succ_inj
     } -> nat_succ_eq_succ_iff
@@ -74,11 +69,12 @@ digraph theorem_dep {
 
 
     // Multiplication
-    Nat_Mul [label="Multiplication\na * 0 = 0\na * succ(b) = a * b + a"]
     nat_mul_zero [label="a * 0 = 0"]
     nat_mul_succ [label="a * succ(b) = a * b + a"]
 
-    Nat_Mul -> {nat_mul_zero; nat_mul_succ}
+    nat_add_comm -> {nat_mul_zero; nat_mul_succ} [style="invis"]
+    nat_add_assoc -> {nat_mul_zero; nat_mul_succ} [style="invis"]
+
     nat_zero_mul [label="0 * m = 0"]
     {nat_mul_zero; nat_mul_succ; nat_add_zero} -> nat_zero_mul
 
@@ -179,10 +175,8 @@ digraph theorem_dep {
     } -> nat_mul_left_cancel
 
     // Power
-    Nat_Pow [label="Power\na ^ 0 = 1\na ^ succ(b) = a ^ b * a"]
     nat_pow_zero [label="m ^ 0 = 1"]
     nat_pow_succ [label="a ^ succ(b) = a ^ b * a"]
-    Nat_Pow -> {nat_pow_zero; nat_pow_succ}
 
     nat_zero_pow_zero [label="0 ^ 0 = 1"]
     nat_pow_zero -> nat_zero_pow_zero
